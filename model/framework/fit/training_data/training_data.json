@@ -1,0 +1,38 @@
+{
+  "eos_id": "eos8ioa",
+  "slug": "natural-product-score",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "unreleased",
+  "caveat": "The fragment table was fitted on about 50,000 natural products from open databases and about 1 million ZINC molecules (2015), and those lists were never published. It is not the table of the 2008 paper, which used the Dictionary of Natural Products and 290,000 synthetic compounds.",
+  "licence_note": "No training data is stored, so no licence is recorded; the October record gave NOASSERTION. The author says that only openly available data were used, without naming the natural product databases. The BSD-3-Clause licence of RDKit covers the code and the fragment table.",
+  "label_origin": "membership",
+  "negatives": "borrowed",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "nplikeness",
+      "status": "unreleased",
+      "reason_code": "not_released",
+      "reason": "Naive Bayesian score: the sum of one log-odds value per Morgan fragment, divided by the number of atoms. The values come from counting fragments in about 50,000 natural products from open databases (the positive class) and about 1 million drug-like ZINC molecules (the background, assumed not to be natural products). Only the resulting table is public: the author does not name the natural product databases or the ZINC version and never published the two lists.",
+      "dataset_url": "https://zinc.docking.org/",
+      "evidence": "Header of the author's script (\"for the training of this model only openly available data have been used\"), https://github.com/rdkit/rdkit/blob/3a850616b5/Contrib/NP_Score/npscorer.py; equation 1 of the paper (doi 10.1021/ci700286x); the table in the Hub is the same file (git blob 7ea5c81) as Contrib/NP_Score/publicnp.model.gz in RDKit, unchanged since August 2015.",
+      "confidence": "high",
+      "note": "The table has 266,104 fragments (Morgan, radius 2). All its values fit log10(a/b x 998,425/48,277), with a and b the numbers of natural products and background molecules that hold the fragment and a zero count replaced by 1/3. So the table was counted on 48,277 natural products and 998,425 background molecules. The two totals and the 1/3 were worked out from the table and are not stated by the author. A higher score means more like a natural product; molecules with no known fragment score 0."
+    },
+    {
+      "name": "confidence",
+      "status": "auxiliary",
+      "reason_code": "domain",
+      "reason": "Share of the distinct Morgan fragments of the molecule that are present in the fragment table (0 to 1). It measures coverage, not the certainty of the score, and has no labels of its own.",
+      "evidence": "Function scoreMolWConfidence, https://github.com/ersilia-os/eos8ioa/blob/8efec3c938/model/framework/code/npscorer.py",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
